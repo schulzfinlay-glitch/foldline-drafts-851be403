@@ -28,8 +28,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mono{font-family:var(--mono);font-size:.92em}
 
 .draft{background:var(--spot);color:#fff;font-size:14px}
-.draft .wrap{display:flex;gap:10px;align-items:center;padding-block:9px;flex-wrap:wrap}
-.draft-x{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px}
+.draft .wrap{display:flex;gap:10px;align-items:center;padding-block:9px}
+.draft span{flex:1;min-width:0}
+.draft .short{display:none}
+.draft-x{flex:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px}
 .spot{display:inline-block;background:var(--spot-bg);color:var(--spot);border:1.5px dashed var(--spot);border-radius:6px;padding:1px 7px;font-size:.86em;font-weight:600;line-height:1.5;white-space:nowrap}
 .spot::before{content:attr(data-n);display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-right:6px;border-radius:50%;background:var(--spot);color:#fff;font-size:.78em}
 
@@ -43,7 +45,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero-in{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
 .kicker{margin:0 0 14px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h1,h2{font-family:var(--display);font-stretch:78%;font-weight:800;line-height:.98;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h1{font-size:clamp(42px,7.4vw,88px);text-transform:uppercase}
+h1{font-size:clamp(44px,8vw,104px);text-transform:uppercase;overflow-wrap:anywhere}
+.h1b{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:clamp(21px,2.6vw,30px);line-height:1.15;margin:14px 0 0;max-width:26ch;text-wrap:balance}
 h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
 .lede{font-size:clamp(17px,1.9vw,20px);max-width:34ch;margin:18px 0 0;color:var(--muted)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
@@ -56,6 +59,47 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
 .facts dt{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .facts dd{margin:0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .facts .spot{white-space:normal}
+
+.facts-wrap{}
+.hero > .wrap:last-child .facts{margin-top:clamp(28px,4vw,44px)}
+
+/* Photo hero: their own photo is the page. Two planes: photo drifts, words stay. */
+.hero.has-photo{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-height:min(94svh,900px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(120px,22vh,220px) 0}
+.hero-photo{position:absolute;inset:0;z-index:-1;background:#111}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.18) 48%,rgba(0,0,0,.78) 100%)}
+.has-photo .hero-in{grid-template-columns:1fr}
+.hero.has-photo > .wrap{width:100%}
+h1.long{font-size:clamp(40px,5.8vw,76px)}
+.has-photo h1.long{max-width:18ch}
+.has-photo .kicker{color:rgba(255,255,255,.86)}
+.has-photo .lede{color:rgba(255,255,255,.86)}
+.has-photo h1{text-shadow:0 2px 30px rgba(0,0,0,.25);max-width:14ch}
+.has-photo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}
+.has-photo .facts{border-top-color:rgba(255,255,255,.3);padding-bottom:20px}
+.has-photo .facts dt{color:rgba(255,255,255,.7)}
+.has-photo .facts .spot{background:rgba(234,241,255,.95)}
+.hero-copy{animation:rise-in .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: scroll()){
+  .hero-photo img{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  @keyframes drift{to{transform:scale(1.14) translateY(5%)}}
+}
+
+/* Recent work: their photos in a strip you drag or swipe. */
+.work{padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,72px)}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.work-head .sub{margin:0}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(18px,calc((100vw - 1120px) / 2 + 18px)) 8px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{cursor:grabbing;scroll-snap-type:none}
+.strip figure{margin:0;flex:none;scroll-snap-align:start;scroll-margin-left:max(18px,calc((100vw - 1120px) / 2 + 18px))}
+.strip img{display:block;height:clamp(260px,38vw,460px);width:auto;max-width:82vw;object-fit:cover;border-radius:var(--r);user-select:none;-webkit-user-drag:none}
+.strip figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:40ch}
+@supports (animation-timeline: view()){
+  .strip figure{animation:settle linear both;animation-timeline:view(inline);animation-range:entry 0% entry 60%}
+  @keyframes settle{from{opacity:.35;transform:scale(.94)}to{opacity:1;transform:none}}
+}
 
 .hero-art{position:relative;aspect-ratio:4/5;max-width:100%}
 .glyph{position:absolute;right:-4%;top:-6%;width:46%;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;z-index:2;background:var(--ground);border-radius:50%;padding:7%;box-shadow:0 10px 30px rgba(0,0,0,.08)}
@@ -123,8 +167,14 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
 
 @media (max-width:820px){
   .hero-in,.area-in{grid-template-columns:1fr}
-  .hero-art{aspect-ratio:16/10;order:-1}
-  .glyph{width:30%;right:4%;top:-10%}
+  .hero-art{aspect-ratio:16/10;margin-top:8px}
+  .glyph{width:24%;top:-8%;right:3%}
+  .draft .long{display:none}.draft .short{display:inline}
+  .draft .wrap{flex-wrap:nowrap;font-size:13px;line-height:1.35;padding-block:8px}
+  .bar .name{opacity:0;transition:opacity .2s ease}
+  .bar.named .name{opacity:1}
+  .hero.has-photo{min-height:auto;padding-top:min(40vh,320px)}
+  .has-photo h1{font-size:clamp(40px,12vw,64px)}
   .job-grid{grid-template-columns:1fr 1fr}
   .facts{grid-template-columns:1fr;gap:0}
   .facts div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -142,7 +192,7 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
 </style>
 </head>
 <body data-trade="landscaper">
-<div class="draft" role="note"><div class="wrap"><strong>Draft</strong> made by Fin at Foldline for L.COAST - Landscapes by the coast. The 6 blue marks are things we'd fill in with you. <button type="button" class="draft-x" aria-label="Hide this note">Hide</button></div></div>
+<div class="draft" role="note"><div class="wrap"><strong>Draft</strong> <span class="long">Fin at Foldline made this for L.COAST - Landscapes by the coast from your public listing. It isn't on Google and only you have the link. The 2 blue marks are what we'd fill in together.</span><span class="short">by Fin at Foldline. Private link, not on Google. 2 blue marks to fill in.</span> <button type="button" class="draft-x" aria-label="Hide this note">Hide</button></div></div>
 
 <header class="bar"><div class="wrap bar-in">
   <a class="name" href="#top">L.COAST - Landscapes by the coast</a>
@@ -150,37 +200,44 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap hero-in">
+<section class="hero has-photo">
+  <div class="hero-photo"><img class="" src="img/1.jpg" width="1600" height="1830" alt="Sunshine Cove: elevated view of a three-storey home, plunge pool, stepped floating composite decks and new lawn" decoding="async"></div>
+  <div class="wrap hero-in">
   <div class="hero-copy">
     <p class="kicker">Landscaper · Alexandra Headland</p>
-    <h1>Landscaping for Alexandra Headland and the coast around it.</h1>
-    <p class="lede">Gardens, turf and outdoor spaces, built for the coastal climate.</p>
+    <h1 class="long">L.COAST - Landscapes by the coast</h1>
+    <p class="h1b">Landscaping for Alexandra Headland and the coast around it.</p>
+    <p class="lede">Pool decks, gardens and backyards, designed and built from Noosa to Caloundra.</p>
     <div class="cta">
       <a class="btn call" href="tel:0405553523">Call 0405 553 523</a>
       <button type="button" class="btn ghost" data-open="quote">Get a quote</button>
     </div>
-    <dl class="facts">
-      <div><dt>Licence</dt><dd><span class="spot" data-n="1">ABN</span></dd></div>
-      <div><dt>Hours</dt><dd><span class="spot" data-n="2">Your hours</span></dd></div>
-      <div><dt>Reviews</dt><dd><span class="spot" data-n="3">Your Google reviews go here</span></dd></div>
-    </dl>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <svg class="glyph" viewBox="0 0 48 48"><path d="M24 44V22"/><path d="M24 26c-10 0-14-8-14-16 10 0 14 6 14 16z"/><path d="M24 32c8 0 12-6 12-13-8 0-12 5-12 13z"/><path d="M8 44h32"/></svg>
-    <div class="photo-slot"><span class="spot" data-n="4">Your job photos go here</span></div>
+  
   </div>
-</div></section>
+  <div class="wrap"><dl class="facts">
+    <div><dt>Licence</dt><dd><span class="mono">QBCC 15123427</span></dd></div>
+    <div><dt>Hours</dt><dd><span class="spot" data-n="1">Your hours</span></dd></div>
+    <div><dt>Reviews</dt><dd>5 stars from 5 reviews on Houzz</dd></div>
+  </dl></div>
+</section>
+
+<section class="work" aria-labelledby="work-h"><div class="wrap">
+  <div class="work-head"><h2 id="work-h">Recent work</h2><p class="sub">Photos from your Houzz page. </p></div>
+</div>
+  <div class="strip" tabindex="0" aria-label="Job photos, scroll sideways"><figure><img class="" src="img/2.jpg" width="1600" height="1066" alt="Sunshine Cove pool home from above: pool, floating composite decks, lawn and garden beds" loading="lazy" decoding="async"><figcaption>Sunshine Cove pool home from above: pool, floating composite decks, lawn and garden beds</figcaption></figure><figure><img class="" src="img/3.jpg" width="1600" height="515" alt="Floating composite decks stepping down to lawn beside the pool" loading="lazy" decoding="async"><figcaption>Floating composite decks stepping down to lawn beside the pool</figcaption></figure><figure><img class="" src="img/4.jpg" width="1600" height="1066" alt="Alexandra Headland backyard: white weatherboard Queenslander, alfresco with polished concrete, new lawn and garden beds" loading="lazy" decoding="async"><figcaption>Alexandra Headland backyard: white weatherboard Queenslander, alfresco with polished concrete, new lawn and garden beds</figcaption></figure><figure><img class="" src="img/5.jpg" width="1600" height="1066" alt="Alexandra Headland: top-down drone shot of crazy-paved sandstone path, pebble beds and lawn" loading="lazy" decoding="async"><figcaption>Alexandra Headland: top-down drone shot of crazy-paved sandstone path, pebble beds and lawn</figcaption></figure><figure><img class="" src="img/6.jpg" width="660" height="990" alt="Close-up of crazy-paved sandstone with pebbles and lawn edge" loading="lazy" decoding="async"><figcaption>Close-up of crazy-paved sandstone with pebbles and lawn edge</figcaption></figure><figure><img class="" src="img/7.jpg" width="1600" height="2000" alt="New landscaped backyard at sunset: lawn, fire pit area, rendered wall with round window, a dog on the grass" loading="lazy" decoding="async"><figcaption>New landscaped backyard at sunset: lawn, fire pit area, rendered wall with round window, a dog on the grass</figcaption></figure><figure><img class="" src="img/8.jpg" width="1180" height="2560" alt="Sandstone boulder and stacked-stone retaining wall with lawn at a white modern unit block" loading="lazy" decoding="async"><figcaption>Sandstone boulder and stacked-stone retaining wall with lawn at a white modern unit block</figcaption></figure></div>
+</section>
 
 <section class="jobs" aria-labelledby="jobs-h"><div class="wrap">
   <h2 id="jobs-h">What can we help with?</h2>
-  <p class="sub">Tap a job and it goes straight into your quote request. <span class="spot" data-n="6">Your actual job list</span></p>
-  <div class="job-grid"><button type="button" class="job" data-job="Garden design and planting"><span>Garden design and planting</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Turf laying"><span>Turf laying</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Retaining walls"><span>Retaining walls</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Mowing and garden upkeep"><span>Mowing and garden upkeep</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Paving and paths"><span>Paving and paths</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Irrigation"><span>Irrigation</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+  <p class="sub">Tap a job and it goes straight into your quote request. undefined</p>
+  <div class="job-grid"><button type="button" class="job" data-job="Landscape design"><span>Landscape design</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Landscape construction"><span>Landscape construction</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Pool landscaping"><span>Pool landscaping</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Decks and patios"><span>Decks and patios</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Retaining walls"><span>Retaining walls</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Turf and lawn care"><span>Turf and lawn care</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Planting and tree work"><span>Planting and tree work</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" class="job" data-job="Outdoor fireplaces"><span>Outdoor fireplaces</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
 </div></section>
 
 <section class="area" aria-labelledby="area-h"><div class="wrap area-in">
   <div class="area-copy">
     <h2 id="area-h">Do we come to you?</h2>
-    <p class="sub">Tap your suburb on the map, or pick it from the list. <span class="spot" data-n="5">Your real service area</span></p>
+    <p class="sub">Tap your suburb on the map, or pick it from the list. <span class="spot" data-n="2">Your real service area</span></p>
     <label class="sr" for="suburb-pick">Your suburb</label>
     <select id="suburb-pick"><option value="">Choose your suburb</option></select>
     <div class="answer" id="answer" aria-live="polite"><p>Based in <strong>Alexandra Headland</strong>. Most of the coast between here and 25 km away is a short drive.</p></div>
@@ -205,10 +262,10 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
 </div></section>
 
 <section class="close"><div class="wrap close-in">
-  <h2>Talk to the landscaper, not a call centre.</h2>
+  <h2>Talk to Yago, not a call centre.</h2>
   <a class="big-phone" href="tel:0405553523">0405 553 523</a>
   <div class="cta"><button type="button" class="btn" data-open="quote">Send a quote request</button></div>
-  <p class="fine">L.COAST - Landscapes by the coast · Alexandra Headland, Sunshine Coast QLD</p>
+  <p class="fine">L.COAST - Landscapes by the coast · Alexandra Headland, Sunshine Coast QLD<br>Draft by Fin Schulz, Foldline · ABN 58 257 101 386</p>
 </div></section>
 </main>
 
@@ -219,7 +276,7 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
   <form class="panel-card" id="quote-form" novalidate>
     <div class="panel-top"><h2 id="quote-h">Get a quote</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
     <label for="q-job">Job</label>
-    <select id="q-job" name="job"><option>Garden design and planting</option><option>Turf laying</option><option>Retaining walls</option><option>Mowing and garden upkeep</option><option>Paving and paths</option><option>Irrigation</option><option>Something else</option></select>
+    <select id="q-job" name="job"><option>Landscape design</option><option>Landscape construction</option><option>Pool landscaping</option><option>Decks and patios</option><option>Retaining walls</option><option>Turf and lawn care</option><option>Planting and tree work</option><option>Outdoor fireplaces</option><option>Something else</option></select>
     <label for="q-suburb">Suburb</label>
     <input id="q-suburb" name="suburb" autocomplete="address-level2" placeholder="e.g. Alexandra Headland">
     <label for="q-name">Your name</label>
@@ -264,6 +321,21 @@ h2{font-size:clamp(30px,4.6vw,52px);text-transform:uppercase}
     if (missing) { missing.focus(); missing.setAttribute('aria-invalid', 'true'); return; }
     $('#q-note').hidden = false;
   });
+
+  // Drag the photo strip with a mouse; touch already swipes.
+  const strip = $('.strip');
+  if (strip) {
+    let x0 = 0, s0 = 0, down = false, moved = false;
+    strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = strip.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; strip.classList.add('dragging'); } strip.scrollLeft = s0 - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; strip.classList.remove('dragging'); });
+    strip.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
+    strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); strip.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * strip.clientWidth * .6, behavior: 'smooth' }); } });
+  }
+
+  // The bar shows the business name once the big one has scrolled away.
+  const h1 = $('h1'), bar = $('.bar');
+  if (h1 && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('named', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(h1);
 
   const draft = $('.draft');
   $('.draft-x')?.addEventListener('click', () => { draft.hidden = true; });
